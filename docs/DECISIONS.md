@@ -32,8 +32,11 @@ Short record of technical and content decisions. Newest at the bottom.
     response (including images), `robots.txt` disallow, empty sitemap in prototype mode.
 11. **FAQ accordion uses native `<details>`** — accessible, no client JavaScript.
 12. **Booking widget hydration:** renders the same fields on server and client, then
-    remounts after hydration with client-only state (saved form in `sessionStorage`,
-    `?query` prefill, default time = next full hour + 2 h). Lint-clean with React 19 rules.
+    remounts after hydration with client-only state (`?query` prefill, default time = next
+    full hour + 2 h, and the saved form). Lint-clean with React 19 rules.
+    **Saved form comes back only after Back/Forward** (owner request, 15 Dec 2026). Clicking
+    any link, including Home or the logo, starts a fresh form; clicking a link to the page
+    already on screen resets it in place.
 13. **Dated announcement bar** renders the build-day campaign on the server, then re-checks
     today's date (India time) in the browser, so campaigns start and end on their dates
     without a redeploy. The Shravani 2027 banner starts 20 May 2027.

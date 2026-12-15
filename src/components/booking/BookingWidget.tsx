@@ -8,6 +8,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { tours } from "@/data/tours";
 import type { TripType } from "@/data/types";
 import { PREFILL_EVENT, prefillFromSearch, type BookingPrefill } from "@/lib/booking-events";
+import { cameBackViaHistory, isSamePageLink } from "@/lib/booking-restore";
 import { defaultTripDateTime, todayLocalIso } from "@/lib/datetime";
 import { buildBookingMessage, makeBookingRef } from "@/lib/whatsapp";
 import { Dialog } from "@/components/ui/Dialog";
@@ -123,24 +124,37 @@ function storageKey(): string {
   return `qcs-booking:${window.location.pathname}`;
 }
 
+function withDefaultTime(state: FormState): FormState {
+  const next = { ...state };
+  const today = todayLocalIso();
+  if (!next.date || next.date < today) {
+    const d = defaultTripDateTime();
+    next.date = d.date;
+    next.time = next.time || d.time;
+  }
+  if (!next.time) next.time = defaultTripDateTime().time;
+  return next;
+}
+
+/** A fresh form: the page's own defaults plus a sensible date and time. */
+function freshState(defaults?: BookingPrefill): FormState {
+  return withDefaultTime(applyPrefill(emptyState(), defaults ?? {}));
+}
+
 function initialState(hydrated: boolean, defaults?: BookingPrefill): FormState {
   let state = applyPrefill(emptyState(), defaults ?? {});
   if (!hydrated) return state;
-  try {
-    const saved = window.sessionStorage.getItem(storageKey());
-    if (saved) state = { ...state, ...(JSON.parse(saved) as Partial<FormState>) };
-  } catch {
-    // storage unavailable (private mode); ignore
+  // Saved details come back only after Back/Forward; any link click starts fresh.
+  if (cameBackViaHistory()) {
+    try {
+      const saved = window.sessionStorage.getItem(storageKey());
+      if (saved) state = { ...state, ...(JSON.parse(saved) as Partial<FormState>) };
+    } catch {
+      // storage unavailable (private mode); ignore
+    }
   }
   state = applyPrefill(state, prefillFromSearch(window.location.search));
-  const today = todayLocalIso();
-  if (!state.date || state.date < today) {
-    const d = defaultTripDateTime();
-    state.date = d.date;
-    state.time = state.time || d.time;
-  }
-  if (!state.time) state.time = defaultTripDateTime().time;
-  return state;
+  return withDefaultTime(state);
 }
 
 function BookingForm({
@@ -175,6 +189,23 @@ function BookingForm({
     const t = window.setTimeout(() => setForm((f) => applyPrefill(f, p)), 0);
     return () => window.clearTimeout(t);
   }, [hydrated, anchor]);
+
+  // Clicking a link to the page already on screen (Home or the logo on the home page,
+  // a breadcrumb to this page…) resets the form instead of doing nothing.
+  useEffect(() => {
+    if (!anchor) return;
+    const onClick = (e: MouseEvent) => {
+      // No defaultPrevented check: Next's <Link> always prevents the default click.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (!(a instanceof HTMLAnchorElement) || !isSamePageLink(a, window.location)) return;
+      setForm(freshState(defaults));
+      setErrors({});
+      setPreview(null);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [anchor, defaults]);
 
   // "Book this" buttons elsewhere on the page prefill this widget.
   useEffect(() => {

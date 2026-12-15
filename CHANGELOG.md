@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 15 December 2026
+
+- Clicking Home or the logo now shows a fresh booking form. Half-filled details come back only when you use the browser's Back button.
+- Smoke script checks both behaviours; 4 new unit tests.
+
 ## 0.1.2 — 15 December 2026
 
 - The dated announcement bar now re-checks today's date in the browser, so campaigns (like the Shravani Mela 2027 banner from 20 May) start and end on time without a redeploy.
