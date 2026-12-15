@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.1.0 — 15 December 2026 — Phase 1 prototype
+
+First production release of the prototype preview.
+
+- Home, locations (8), routes (12), tours (5), fleet, reviews, about, booking policy,
+  partner-with-us, about-this-prototype, contact, privacy and 404 pages, all pre-rendered.
+- Booking demo: trip-type tabs, presets, flight/train tracking field, car, passengers,
+  bags, return trip, guide add-on; builds the exact WhatsApp message Phase 2 will send,
+  with a booking reference (QC-MMDD-XXXX). Query-string and "Book this" prefill.
+- Review demo with consent step; saves only in the visitor's browser.
+- Partner page with expression-of-interest messages for car owners, drivers, guides,
+  hotels and investors, and a growth roadmap.
+- Prototype safeguards: banner on every page, noindex/nofollow meta and X-Robots-Tag,
+  robots.txt disallows all, empty sitemap, every review tagged Sample, sample fares and
+  planned standards labelled, no review schema.
+- Researched, sourced place facts (distances, times, codes, temple and festival facts).
+- Per-page Open Graph images for WhatsApp link previews.
+- Quality gate: lint, typecheck, 56 tests, build; smoke script for deployments.
