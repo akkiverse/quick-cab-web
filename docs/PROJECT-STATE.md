@@ -11,7 +11,7 @@
 | Search engines | Blocked: noindex meta + `X-Robots-Tag` header + `robots.txt` disallow + empty sitemap |
 | Demo WhatsApp number | not set (booking shows a preview with "Copy details") |
 | Demo call number | not set (Call shows "Calling opens at launch") |
-| Last production release | 0.1.0, 15 December 2026 |
+| Last production release | 0.1.2, 15 December 2026 |
 | Demo freeze | off |
 
 ## Rules while in Phase 1
