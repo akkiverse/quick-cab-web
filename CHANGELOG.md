@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 — 15 December 2026
+
+- The dated announcement bar now re-checks today's date in the browser, so campaigns (like the Shravani Mela 2027 banner from 20 May) start and end on time without a redeploy.
+- Demo script wording updated to match.
+
 ## 0.1.1 — 15 December 2026
 
 - Fix: the floating "Book on WhatsApp" button now hides while the page's booking form is on screen.

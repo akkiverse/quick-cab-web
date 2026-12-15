@@ -34,8 +34,9 @@ Short record of technical and content decisions. Newest at the bottom.
 12. **Booking widget hydration:** renders the same fields on server and client, then
     remounts after hydration with client-only state (saved form in `sessionStorage`,
     `?query` prefill, default time = next full hour + 2 h). Lint-clean with React 19 rules.
-13. **Announcement bar is evaluated at build time.** A dated campaign appears on the first
-    deployment after its start date. The Shravani 2027 banner starts 20 May 2027.
+13. **Dated announcement bar** renders the build-day campaign on the server, then re-checks
+    today's date (India time) in the browser, so campaigns start and end on their dates
+    without a redeploy. The Shravani 2027 banner starts 20 May 2027.
 14. **Quality gate order:** `npm run check` builds before testing so the rendered-HTML tests
     (banner, noindex, OG image, links, no review schema, Sample tags) run on real output.
 15. **Partner page shows no commission numbers.** Payout terms will be agreed in writing;
