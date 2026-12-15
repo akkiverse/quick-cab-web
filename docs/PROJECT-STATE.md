@@ -5,7 +5,8 @@
 | Item | Value |
 |---|---|
 | `siteConfig.mode` | `"prototype"` |
-| Production URL | _set after first deployment_ |
+| Production URL | https://quick-cab-web.vercel.app |
+| Vercel project | `quick-cab-web` (team akkiverse), production branch `main`; Deployment Protection: previews only |
 | Brand | "Quick Cab Service" (working name) |
 | Search engines | Blocked: noindex meta + `X-Robots-Tag` header + `robots.txt` disallow + empty sitemap |
 | Demo WhatsApp number | not set (booking shows a preview with "Copy details") |

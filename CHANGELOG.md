@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 15 December 2026
+
+- Fix: the floating "Book on WhatsApp" button now hides while the page's booking form is on screen.
+- Add the 5-minute demo script with partner questions and answers (`docs/DEMO-SCRIPT.md`).
+- Record the production URL and Vercel settings in `docs/PROJECT-STATE.md`; smoke script checks the floating button.
+
 ## 0.1.0 — 15 December 2026 — Phase 1 prototype
 
 First production release of the prototype preview.

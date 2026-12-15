@@ -53,6 +53,10 @@ async def main():
                 check('name="robots" content="noindex, nofollow"' in html, f"{path} noindex")
                 check(sw <= width, f"{path} no horizontal scroll ({sw}px)")
                 check(not errors, f"{path} console clean {errors[:2]}")
+                if width == 1440 and path == "/":
+                    await page.wait_for_timeout(800)
+                    cls = await page.evaluate("[...document.querySelectorAll('button')].find(b => b.className.includes('fixed bottom-6'))?.className || ''")
+                    check("opacity-0" in cls, "floating button hides while the booking form is on screen")
                 if width == 375:
                     pad = await page.evaluate("parseFloat(getComputedStyle(document.body).paddingBottom)")
                     bar = await page.evaluate("document.querySelector('[data-sticky-bar]')?.getBoundingClientRect().height || 0")

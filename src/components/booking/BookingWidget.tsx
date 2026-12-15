@@ -110,7 +110,13 @@ export interface BookingWidgetProps {
  */
 export function BookingWidget(props: BookingWidgetProps) {
   const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
-  return <BookingForm key={isClient ? "client" : "server"} hydrated={isClient} {...props} />;
+  // The #book anchor lives on this wrapper so it survives the post-hydration remount
+  // (the floating button and "Book this" buttons look it up).
+  return (
+    <div id={props.anchor === false ? undefined : "book"}>
+      <BookingForm key={isClient ? "client" : "server"} hydrated={isClient} {...props} />
+    </div>
+  );
 }
 
 function storageKey(): string {
@@ -266,7 +272,7 @@ function BookingForm({
       : "text-ink";
 
   return (
-    <section id={anchor ? "book" : undefined} aria-labelledby={id("h")} className={wrapper}>
+    <section aria-labelledby={id("h")} className={wrapper}>
       <div className="mb-4">
         <h2 id={id("h")} className="font-display text-[1.6rem] leading-tight">
           {heading}
