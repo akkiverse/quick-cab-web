@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 — 16 December 2026
+
+- Docs only, no change to the site: naming shortlist and go-live notes recorded in `docs/IMPROVEMENTS.md` and `docs/PROJECT-STATE.md`.
+
 ## 0.1.3 — 15 December 2026
 
 - Clicking Home or the logo now shows a fresh booking form. Half-filled details come back only when you use the browser's Back button.
